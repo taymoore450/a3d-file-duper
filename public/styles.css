@@ -1,0 +1,965 @@
+/**
+ * styles.css
+ *
+ * A3D Manufacturing Branded Dark Mode Design
+ * Following A3D Brand Guidelines with Modern Carbon dark theme
+ */
+
+/* ============================================================================
+   GRAPHIE FONT LOADING (A3D Brand Typography)
+   ============================================================================ */
+
+@font-face {
+  font-family: 'Graphie';
+  src: url('fonts/Graphie-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Graphie';
+  src: url('fonts/Graphie-Italic.otf') format('opentype');
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Graphie';
+  src: url('fonts/Graphie-SemiBold.otf') format('opentype');
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Graphie';
+  src: url('fonts/Graphie-Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+/* ============================================================================
+   GLOBAL STYLES & A3D COLOR SYSTEM
+   ============================================================================ */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* A3D Primary Colors */
+  --digital-blanc: #F4F4F5;      /* Off-white, reduced eye strain */
+  --modern-carbon: #282828;       /* Primary dark/background */
+  --silent-steel: #8E8E91;        /* Neutral, use sparingly */
+  --mossy-valley: #474F44;        /* Dominant logo color, strength/reliability */
+  --web-color: #444444;           /* Website font color */
+
+  /* A3D Accent Colors */
+  --electro-teal: #96D1B8;        /* CTAs, headings, interactive elements */
+  --zephyr: #CFE9DC;              /* Highlights, hover states */
+  --driftwood-green: #A3B49C;     /* Subtle emphasis, success states */
+
+  /* Semantic Colors (using A3D palette) */
+  --primary: var(--electro-teal);
+  --primary-hover: var(--zephyr);
+  --success: var(--driftwood-green);
+  --success-hover: #8fa088;
+  --warning: #f59e0b;
+  --warning-hover: #d97706;
+  --danger: #ef4444;
+  --danger-hover: #dc2626;
+
+  /* Status colors */
+  --status-ok: var(--driftwood-green);
+  --status-warning: #fbbf24;
+  --status-error: #f87171;
+
+  /* Dark theme neutrals */
+  --bg-primary: var(--modern-carbon);
+  --bg-secondary: #1e1e1e;
+  --bg-elevated: #333333;
+  --bg-input: #1e1e1e;
+  --border: var(--mossy-valley);
+  --border-light: #3a3a3a;
+
+  /* Text colors */
+  --text-primary: var(--digital-blanc);
+  --text-secondary: var(--silent-steel);
+  --text-tertiary: #6b6b6e;
+
+  /* Layout */
+  --radius: 8px;
+  --radius-sm: 4px;
+  --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.3), 0 2px 4px -2px rgb(0 0 0 / 0.3);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.4), 0 4px 6px -4px rgb(0 0 0 / 0.4);
+}
+
+body {
+  font-family: 'Graphie', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* ============================================================================
+   HEADER WITH A3D BRANDING
+   ============================================================================ */
+
+header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 30px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+  gap: 15px;
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header-logo img {
+  height: 50px;
+  width: auto;
+}
+
+.header-content {
+  text-align: center;
+}
+
+header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+/* ============================================================================
+   CARDS
+   ============================================================================ */
+
+.card {
+  background: var(--bg-elevated);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border-light);
+}
+
+.card h2 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.card h2::before {
+  content: '';
+  width: 4px;
+  height: 18px;
+  background: var(--electro-teal);
+  border-radius: 2px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.section-header h2 {
+  margin-bottom: 0;
+}
+
+/* ============================================================================
+   FORMS & CONFIGURATION
+   ============================================================================ */
+
+.config-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.form-row {
+  display: flex;
+  gap: 15px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group.full-width {
+  grid-column: span 2;
+}
+
+.form-group.flex-1 {
+  flex: 1;
+}
+
+/* Mode Selection Toggle */
+.mode-selection {
+  padding: 15px 0;
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.mode-toggle {
+  display: flex;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.mode-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 10px 20px;
+  background: var(--bg-secondary);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  transition: all 0.2s;
+}
+
+.mode-option:hover {
+  border-color: var(--electro-teal);
+  background: var(--bg-elevated);
+}
+
+.mode-option input[type="radio"] {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s;
+}
+
+.mode-option input[type="radio"]:checked {
+  border-color: var(--electro-teal);
+  background: var(--electro-teal);
+}
+
+.mode-option input[type="radio"]:checked::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 8px;
+  height: 8px;
+  background: var(--modern-carbon);
+  border-radius: 50%;
+}
+
+.mode-option span {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.mode-option input[type="radio"]:checked + span {
+  color: var(--electro-teal);
+}
+
+/* Numbering Panels */
+.numbering-panel {
+  padding: 20px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-top: 10px;
+}
+
+/* Sequential Preview */
+.filename-preview {
+  margin-top: 20px;
+  padding: 15px;
+  background: var(--bg-elevated);
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--electro-teal);
+}
+
+.preview-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--electro-teal);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+}
+
+.preview-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.preview-item:last-child {
+  margin-bottom: 0;
+}
+
+.preview-label-sm {
+  font-size: 12px;
+  color: var(--text-secondary);
+  min-width: 50px;
+}
+
+.preview-filename {
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  color: var(--electro-teal);
+  background: var(--bg-primary);
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+}
+
+/* Non-Sequential Numbers Grid */
+.numbers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+  max-height: 200px;
+  overflow-y: auto;
+  padding: 10px;
+  background: var(--bg-elevated);
+  border-radius: var(--radius-sm);
+}
+
+.number-input-wrapper {
+  position: relative;
+}
+
+.number-input-label {
+  font-size: 10px;
+  color: var(--text-tertiary);
+  margin-bottom: 4px;
+  display: block;
+}
+
+.numbers-grid input[type="text"] {
+  width: 100%;
+  padding: 6px 8px;
+  font-size: 13px;
+  text-align: center;
+  font-family: 'Courier New', monospace;
+}
+
+/* Validation Controls */
+.validation-controls {
+  margin-top: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.validation-success {
+  padding: 12px 15px;
+  background: rgba(163, 180, 156, 0.15);
+  border: 1px solid var(--status-ok);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.success-icon {
+  font-size: 18px;
+  flex-shrink: 0;
+  color: var(--status-ok);
+}
+
+.success-text {
+  flex: 1;
+  font-size: 13px;
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+.validation-warning {
+  padding: 12px 15px;
+  background: rgba(251, 191, 36, 0.1);
+  border: 1px solid var(--status-warning);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.warning-icon {
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.warning-text {
+  flex: 1;
+  font-size: 13px;
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+label {
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--electro-teal);
+  margin-bottom: 5px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  color: var(--text-primary);
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: var(--electro-teal);
+}
+
+.checkbox-label span {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+input[type="text"],
+input[type="number"] {
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-family: inherit;
+  background: var(--bg-input);
+  color: var(--text-primary);
+  transition: all 0.2s;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus {
+  outline: none;
+  border-color: var(--electro-teal);
+  box-shadow: 0 0 0 3px rgba(150, 209, 184, 0.1);
+}
+
+input[type="text"]:read-only {
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  cursor: not-allowed;
+}
+
+.hint {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 5px;
+}
+
+.hint code {
+  background: var(--bg-secondary);
+  color: var(--electro-teal);
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+}
+
+/* ============================================================================
+   BUTTONS (A3D Style)
+   ============================================================================ */
+
+.btn {
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--electro-teal);
+  color: var(--modern-carbon);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--zephyr);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow);
+}
+
+.btn-success {
+  background: var(--driftwood-green);
+  color: var(--modern-carbon);
+  font-size: 16px;
+  padding: 12px 24px;
+  font-weight: 600;
+}
+
+.btn-success:hover:not(:disabled) {
+  background: var(--success-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.btn-warning {
+  background: var(--warning);
+  color: white;
+}
+
+.btn-warning:hover:not(:disabled) {
+  background: var(--warning-hover);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: var(--mossy-valley);
+  color: var(--digital-blanc);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #5a6351;
+  transform: translateY(-1px);
+}
+
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+/* ============================================================================
+   FILE PICKER & DRAG-DROP ZONE
+   ============================================================================ */
+
+.drop-zone {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 40px 20px;
+  text-align: center;
+  background: var(--bg-secondary);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.drop-zone:hover {
+  border-color: var(--electro-teal);
+  background: var(--bg-elevated);
+}
+
+.drop-zone.drag-over {
+  border-color: var(--electro-teal);
+  background: rgba(150, 209, 184, 0.1);
+  transform: scale(1.02);
+}
+
+.drop-zone-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.drop-zone-icon {
+  font-size: 48px;
+  opacity: 0.5;
+}
+
+.drop-zone-text {
+  font-size: 16px;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.drop-zone-or {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin: 8px 0;
+}
+
+.selected-file-display {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-top: 10px;
+}
+
+.selected-file-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.selected-file-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.file-path {
+  flex: 1;
+  color: var(--text-primary);
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: 'Courier New', monospace;
+}
+
+.file-picker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.file-path.empty {
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+.dir-picker {
+  display: flex;
+  gap: 8px;
+}
+
+.dir-picker input {
+  flex: 1;
+}
+
+/* ============================================================================
+   PREVIEW (DARK MODE)
+   ============================================================================ */
+
+.preview-container {
+  max-height: 400px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 15px;
+  background: var(--bg-secondary);
+}
+
+.preview-placeholder {
+  text-align: center;
+  color: var(--text-secondary);
+  padding: 40px 20px;
+}
+
+.preview-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.preview-table th {
+  text-align: left;
+  padding: 10px 12px;
+  background: var(--bg-elevated);
+  font-weight: 600;
+  color: var(--electro-teal);
+  border-bottom: 2px solid var(--border);
+  position: sticky;
+  top: 0;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+
+.preview-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-light);
+  color: var(--text-primary);
+}
+
+.preview-table tr.row-ok {
+  background: transparent;
+}
+
+.preview-table tr.row-ok:hover {
+  background: rgba(163, 180, 156, 0.05);
+}
+
+.preview-table tr.row-warning {
+  background: rgba(251, 191, 36, 0.05);
+}
+
+.preview-table tr.row-warning:hover {
+  background: rgba(251, 191, 36, 0.1);
+}
+
+.preview-table tr.row-error {
+  background: rgba(248, 113, 113, 0.05);
+}
+
+.preview-table tr.row-error:hover {
+  background: rgba(248, 113, 113, 0.1);
+}
+
+.status-icon {
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.status-icon.ok { color: var(--status-ok); }
+.status-icon.warning { color: var(--status-warning); }
+.status-icon.error { color: var(--status-error); }
+
+.preview-message {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.preview-message ul {
+  margin: 5px 0 0 20px;
+  list-style: disc;
+}
+
+/* ============================================================================
+   ACTION BUTTONS
+   ============================================================================ */
+
+.action-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ============================================================================
+   STATUS LOG (TERMINAL STYLE)
+   ============================================================================ */
+
+.status-log {
+  max-height: 200px;
+  overflow-y: auto;
+  background: #1a1a1a;
+  color: var(--digital-blanc);
+  padding: 15px;
+  border-radius: var(--radius-sm);
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  border: 1px solid var(--border);
+}
+
+.log-entry {
+  margin-bottom: 5px;
+  padding: 3px 0;
+}
+
+.log-entry:last-child {
+  margin-bottom: 0;
+}
+
+.log-info { color: var(--electro-teal); }
+.log-success { color: var(--driftwood-green); }
+.log-warning { color: #fbbf24; }
+.log-error { color: #f87171; }
+
+.log-timestamp {
+  color: var(--silent-steel);
+  margin-right: 8px;
+}
+
+/* ============================================================================
+   SCROLLBAR (DARK MODE)
+   ============================================================================ */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+  border-radius: var(--radius-sm);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--mossy-valley);
+  border-radius: var(--radius-sm);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #5a6351;
+}
+
+/* ============================================================================
+   A3D ACCENTS & VISUAL ELEMENTS
+   ============================================================================ */
+
+/* Subtle gradient accent on hover for cards */
+.card:hover {
+  border-color: var(--electro-teal);
+  transition: border-color 0.3s ease;
+}
+
+/* A3D chevron-inspired divider */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    var(--mossy-valley) 50%,
+    transparent 100%);
+  margin: 20px 0;
+}
+
+/* ============================================================================
+   RESPONSIVE
+   ============================================================================ */
+
+@media (max-width: 768px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-group.full-width {
+    grid-column: span 1;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+  }
+
+  .action-buttons .btn {
+    width: 100%;
+  }
+
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .header-logo {
+    width: 100%;
+  }
+}
+
+/* ============================================================================
+   LOADING & PROGRESS STATES
+   ============================================================================ */
+
+.progress-bar {
+  width: 100%;
+  height: 6px;
+  background: var(--bg-secondary);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--electro-teal), var(--zephyr));
+  transition: width 0.3s ease;
+  border-radius: 3px;
+}
+
+/* Pulse animation for loading states */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.loading {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* ============================================================================
+   CUSTOM FORM CONTROLS
+   ============================================================================ */
+
+/* Make Number of Copies input shorter */
+#countInput {
+  max-width: 150px;
+}
+
+/* Style starting number input to preserve leading zeros */
+#seqStartNumber {
+  font-family: 'Courier New', monospace;
+  letter-spacing: 0.5px;
+}
+
+/* ============================================================================
+   COLLAPSIBLE STATUS LOG
+   ============================================================================ */
+
+.status-log.collapsed {
+  max-height: 0;
+  overflow: hidden;
+  padding: 0;
+  margin: 0;
+  border: none;
+  transition: max-height 0.3s ease, padding 0.3s ease;
+}
+
+.status-log:not(.collapsed) {
+  max-height: 200px;
+  padding: 15px;
+  transition: max-height 0.3s ease, padding 0.3s ease;
+}
+
+#toggleLogBtn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+#toggleLogIcon {
+  font-size: 10px;
+  transition: transform 0.3s ease;
+}
+
+#toggleLogIcon.expanded {
+  transform: rotate(180deg);
+}

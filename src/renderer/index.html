@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;">
+  <title>A3D File Duplicator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header with A3D Branding -->
+    <header>
+      <div class="header-logo">
+        <img src="a3d-logo.png" alt="A3D Manufacturing">
+      </div>
+      <div class="header-content">
+        <h1>File Duplicator</h1>
+        <p class="subtitle">Precision file duplication and bulk-renaming tool</p>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+      <!-- Source File Selection -->
+      <section class="card">
+        <h2>1. Select Source File</h2>
+        <div id="dropZone" class="drop-zone">
+          <div class="drop-zone-content">
+            <div class="drop-zone-icon">📁</div>
+            <p class="drop-zone-text">Drag and drop a file here</p>
+            <p class="drop-zone-or">or</p>
+            <button id="selectFileBtn" class="btn btn-secondary">Choose File...</button>
+          </div>
+        </div>
+        <div id="selectedFileDisplay" class="selected-file-display" style="display: none;">
+          <div class="selected-file-info">
+            <span class="selected-file-icon">📄</span>
+            <span id="selectedFilePath" class="file-path">No file selected</span>
+          </div>
+          <button id="clearFileBtn" class="btn btn-secondary btn-sm">Clear</button>
+        </div>
+      </section>
+
+      <!-- Settings -->
+      <section class="card">
+        <h2>2. Configure Duplication</h2>
+
+        <div class="config-container">
+          <!-- Mode Selection -->
+          <div class="form-group mode-selection">
+            <label>Numbering Mode:</label>
+            <div class="mode-toggle">
+              <label class="mode-option">
+                <input type="radio" name="numberingMode" value="sequential" checked />
+                <span>Sequential</span>
+              </label>
+              <label class="mode-option">
+                <input type="radio" name="numberingMode" value="non-sequential" />
+                <span>Non-Sequential</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Number of Copies (shared between both modes) -->
+          <div class="form-group">
+            <label for="countInput">Number of Copies:</label>
+            <input type="number" id="countInput" min="1" max="1000" value="5" />
+          </div>
+
+          <!-- Sequential Mode Panel -->
+          <div id="sequentialPanel" class="numbering-panel">
+            <div class="form-row">
+              <div class="form-group flex-1">
+                <label for="seqBaseName">Base Name:</label>
+                <input type="text" id="seqBaseName" placeholder="e.g., file" value="" />
+              </div>
+              <div class="form-group flex-1">
+                <label for="seqStartNumber">Starting Number:</label>
+                <input type="number" id="seqStartNumber" min="0" value="1" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="checkbox-label">
+                <input type="checkbox" id="seqUseSeparator" />
+                <span>Use separator between name and number</span>
+              </label>
+            </div>
+
+            <div class="filename-preview">
+              <div class="preview-label">Preview:</div>
+              <div class="preview-item">
+                <span class="preview-label-sm">First:</span>
+                <span id="seqFirstFile" class="preview-filename">copy_001.txt</span>
+              </div>
+              <div class="preview-item">
+                <span class="preview-label-sm">Last:</span>
+                <span id="seqLastFile" class="preview-filename">copy_005.txt</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Non-Sequential Mode Panel -->
+          <div id="nonSequentialPanel" class="numbering-panel" style="display: none;">
+            <div class="form-group">
+              <label for="nonSeqBaseName">Base Name:</label>
+              <input type="text" id="nonSeqBaseName" placeholder="e.g., file" value="" />
+            </div>
+
+            <div class="form-group">
+              <label class="checkbox-label">
+                <input type="checkbox" id="nonSeqUseSeparator" />
+                <span>Use separator between name and number</span>
+              </label>
+            </div>
+
+            <div class="form-group">
+              <label>File Numbers:</label>
+              <div id="nonSeqNumbersGrid" class="numbers-grid">
+                <!-- Dynamically generated number inputs -->
+              </div>
+            </div>
+
+            <div class="validation-controls">
+              <button id="validateNumbersBtn" class="btn btn-primary btn-sm">
+                Validate Number Lengths
+              </button>
+              <div id="validationSuccess" class="validation-success" style="display: none;">
+                <span class="success-icon">✓</span>
+                <span class="success-text" id="validationSuccessText">
+                  All numbers are validated and have similar character lengths.
+                </span>
+              </div>
+              <div id="validationWarning" class="validation-warning" style="display: none;">
+                <span class="warning-icon">⚠️</span>
+                <span class="warning-text">
+                  Numbers have varying lengths. Files may not be created as intended due to inconsistent naming conventions.
+                </span>
+                <button id="dismissWarningBtn" class="btn btn-secondary btn-sm">Dismiss</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Output Directory -->
+          <div class="form-group">
+            <label for="outputDirInput">Output Directory:</label>
+            <div class="dir-picker">
+              <input type="text" id="outputDirInput" placeholder="Same as source file" readonly />
+              <button id="selectDirBtn" class="btn btn-secondary btn-sm">Browse...</button>
+              <button id="resetDirBtn" class="btn btn-secondary btn-sm">Reset</button>
+            </div>
+            <small class="hint">Leave empty to use the source file's directory</small>
+          </div>
+        </div>
+      </section>
+
+      <!-- Preview Section -->
+      <section class="card">
+        <div class="section-header">
+          <h2>3. Preview</h2>
+          <button id="previewBtn" class="btn btn-primary">Generate Preview</button>
+        </div>
+
+        <div id="previewContainer" class="preview-container">
+          <p class="preview-placeholder">Click "Generate Preview" to see file names and validation</p>
+        </div>
+      </section>
+
+      <!-- Actions -->
+      <section class="card">
+        <h2>4. Execute</h2>
+        <div class="action-buttons">
+          <button id="runBtn" class="btn btn-success" disabled>
+            Run Duplication
+          </button>
+          <button id="undoBtn" class="btn btn-warning">
+            Undo Last Run
+          </button>
+          <button id="openFolderBtn" class="btn btn-secondary" disabled>
+            Open Output Folder
+          </button>
+        </div>
+      </section>
+
+      <!-- Status Log -->
+      <section class="card">
+        <h2>Status Log</h2>
+        <div id="statusLog" class="status-log">
+          <p class="log-entry log-info">A3D File Duplicator ready. Select a file to begin.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Load the renderer script -->
+  <script src="app.js"></script>
+</body>
+</html>
